@@ -269,7 +269,7 @@ function render(){
  if(r==='map'){initMap();mapCard()}
 }
 document.addEventListener('click',e=>{
- const go=e.target.closest('[data-go]');if(go){S.sel=go.dataset.go;S.focus=true;if(go.getAttribute('href')===location.hash)render();return}
+ const go=e.target.closest('[data-go]');if(go){S.sel=go.dataset.go;S.focus=true;if(go.getAttribute('href')==='#/map'){S.filter='all';S.q=''}if(go.getAttribute('href')===location.hash)render();return}
  const sv=e.target.closest('[data-svc]');if(sv){S.masset=sv.dataset.svc||null;if(sv.dataset.set)S.mtype='All';if(sv.tagName!=='A'||sv.getAttribute('href')===location.hash)render();return}
  const ak=e.target.closest('[data-ack]');if(ak){const a=ALERTS.find(x=>x.id===ak.dataset.ack);if(a.ack)return toast(a.id+' is already acknowledged');a.ack=true;toast('Alert '+a.id+' acknowledged and written to the audit trail');return render()}
  const st=e.target.closest('[data-set]');if(st){const [k,v]=st.dataset.set.split('=');S[k]=v;return render()}
@@ -288,7 +288,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='/'&&!/INPUT/.test(document.activeElement.tagName)&&$('#gsearch').offsetParent){e.preventDefault();$('#gsearch').focus()}
  if(e.key==='Enter'&&e.target.matches('[data-id],div[data-alert]')){e.preventDefault();e.target.click()}
  if(e.key==='Enter'&&e.target.id==='gsearch'){const q=e.target.value.trim().toLowerCase();if(!q)return;
-  const a=fleet().find(x=>x.id.toLowerCase()===q)||fleet().find(x=>(x.id+' '+x.model).toLowerCase().includes(q));if(a){S.sel=a.id;S.focus=true;S.filter='all';if(location.hash==='#/map')render();else location.hash='#/map';return}
+  const a=fleet().find(x=>x.id.toLowerCase()===q)||fleet().find(x=>(x.id+' '+x.model).toLowerCase().includes(q));if(a){S.sel=a.id;S.focus=true;S.filter='all';S.q='';if(location.hash==='#/map')render();else location.hash='#/map';return}
   const w=work().flatMap(c=>c.items).find(i=>i[0].toLowerCase()===q);if(w){S.masset=w[1];S.mtype='All';if(location.hash==='#/maintenance')render();else location.hash='#/maintenance';return}
   if(ops().some(o=>o.name.toLowerCase().includes(q))){location.hash='#/operators';return}
   toast('No asset, operator or work order matches “'+e.target.value.replace(/[<>&]/g,'')+'”')}});
