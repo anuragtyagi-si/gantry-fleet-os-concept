@@ -4,7 +4,7 @@ const r=rng(20261213);
 export const TENANTS=[
  {id:'ngc',name:'Northgate Civil',plan:'Scale · 220 assets',av:'NC',role:'Fleet manager'},
  {id:'hal',name:'Halden Plant Hire',plan:'Rental · 64 assets',av:'HP',role:'Rental desk'},
- {id:'bwj',name:'Brightwater JV',plan:'Customer portal',av:'BW',role:'Customer (read only)'},
+ {id:'bwj',name:'Brightwater JV',plan:'Portal',av:'BW',role:'Customer (read only)'},
 ];
 export const SITES=[
  {id:'S1',name:'Riverbend Crossing',code:'RBC',c:[-114.0719,51.0532],poly:[[-114.0800,51.0570],[-114.0660,51.0575],[-114.0635,51.0505],[-114.0730,51.0488],[-114.0812,51.0520]],budget:4.2,spent:2.9},
@@ -45,13 +45,13 @@ for(const [k,pre,label,models,rate] of CLASSES){
   ASSETS.push({id:`${pre}-${BASE[pre]+i+1}`,k,label,model:models[i%models.length],site:site.code,siteName:site.name,st,own,
    pos,eng,idle,prod:+(eng-idle).toFixed(1),fuel:Math.round(18+r()*78),hours:Math.round(900+r()*7200),rate,
    util:Math.round(38+r()*55),op:st==='offline'?null:OPERATORS[Math.floor(r()*OPERATORS.length)],
-   svcIn:Math.round(r()*260)-25,seen:st==='offline'?'3 h 12 m ago':Math.floor(r()*5)+' s ago',
+   svcIn:Math.round(r()*230)+20,seen:st==='offline'?'3 h 12 m ago':Math.floor(r()*5)+' s ago',
    tracker:['Teltonika FMC650','Queclink GV350','CalAmp LMU-3640','BLE tag'][Math.floor(r()*4)],proto:k==='pickup'?'OBD-II':k==='tower'?'BLE':'J1939'});
   n++;
  }
 }
 // hand-set hero assets used across screens so the story is consistent
-Object.assign(ASSETS.find(a=>a.id==='EX-204'),{model:'Cat 336',st:'fault',site:'RBC',siteName:'Riverbend Crossing',own:'rented-in',pos:[-114.0742,51.0527],fuel:42,eng:7.5,idle:2.1,prod:5.4,hours:4312,util:71,op:OPERATORS[0],svcIn:-12,seen:'2 s ago',tracker:'Teltonika FMC650',proto:'J1939'});
+Object.assign(ASSETS.find(a=>a.id==='EX-204'),{model:'Cat 336',st:'fault',site:'RBC',siteName:'Riverbend Crossing',own:'rented-in',pos:[-114.0742,51.0527],fuel:42,eng:7.5,idle:2.1,prod:5.4,hours:4127.6,rate:140,util:71,op:OPERATORS[0],svcIn:-12,seen:'2 s ago',tracker:'Teltonika FMC650',proto:'J1939'});
 Object.assign(ASSETS.find(a=>a.id==='EX-208'),{st:'idle',site:'QRY',siteName:'Quarry Road Yard',own:'owned',pos:[-114.0205,50.9957],fuel:88});
 Object.assign(ASSETS.find(a=>a.id==='TR-331'),{st:'transit',pos:[-114.0420,51.0290]});
 export const byId=id=>ASSETS.find(a=>a.id===id);
@@ -78,11 +78,11 @@ export const WORK=[
  {col:'Done this week',items:[['WO-2268','GN-512','Fuel sender replaced','1.5 h','ok','EFI'],['WO-2266','EX-206','Track tension','0.8 h','ok','RVR']]},
 ];
 export const LEDGER=[
- ['Mon 07 Dec','07:02–15:41',8.6,6.9,1.7,8.0,8.6,'ok','Billed as recorded'],
+ ['Mon 07 Dec','07:02–15:41',8.6,6.9,1.7,8.0,8.6,'ok','0.6 h overtime at 1.5×'],
  ['Tue 08 Dec','07:10–16:55',9.7,8.1,1.6,8.0,9.7,'ok','1.7 h overtime at 1.5×'],
  ['Wed 09 Dec','—',0,0,0,8.0,8.0,'idle','Standby: site closed (weather)'],
  ['Thu 10 Dec','06:58–14:30',7.5,5.4,2.1,8.0,10.0,'crit','Supplier billed 10.0 h · ledger allows 8.0 h minimum'],
- ['Fri 11 Dec','07:05–15:10',8.1,7.0,1.1,8.0,8.1,'ok','Billed as recorded'],
+ ['Fri 11 Dec','07:05–15:10',8.1,7.0,1.1,8.0,8.1,'ok','0.1 h overtime at 1.5×'],
 ];
 export const hours24=Array.from({length:24},(_,i)=>{const w=i>6&&i<17?60+r()*35:i>4&&i<19?20+r()*25:3+r()*8;return Math.round(w)});
 export const series=(len,base,amp,seed=7)=>{const q=rng(seed);let v=base;return Array.from({length:len},()=>{v+= (q()-.5)*amp;v=Math.max(base-amp*2,Math.min(base+amp*2,v));return +v.toFixed(1)})};
@@ -92,3 +92,6 @@ fix('LD-414',{st:'idle',site:'RBC',siteName:'Riverbend Crossing',own:'rented-in'
 fix('DZ-222',{st:'offline',op:null,seen:'3 h 12 m ago'});
 fix('CR-301',{own:'rented-in',site:'EFI',siteName:'Eastfield Interchange'});
 fix('GN-512',{st:'fault',site:'EFI',siteName:'Eastfield Interchange'});
+fix('EX-208',{svcIn:18});fix('LD-414',{svcIn:31,rate:140});fix('CR-301',{svcIn:-48});fix('TR-331',{svcIn:46,model:'Kenworth T880',label:'Low-loader',site:'QRY',siteName:'Quarry Road Yard'});
+fix('DZ-221',{site:'RBC',siteName:'Riverbend Crossing',pos:[-114.0722,51.0519],st:'working'});
+fix('GN-512',{op:null});

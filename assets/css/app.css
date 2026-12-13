@@ -207,9 +207,23 @@ table.t{width:100%;border-collapse:collapse}
 .grid>*{min-width:0}
 .mapui.tl .glass{flex-wrap:wrap}
 .mapui.tl{height:auto;overflow:visible;background:none;border-radius:0}
-.pb .track{min-width:120px}.pb>div:nth-child(2){overflow:hidden;text-overflow:ellipsis;min-width:60px}
+.pb .track{min-width:80px}
 .ro [data-toast]{display:none}
 .seg button .ic{width:13px;height:13px}
 .top h1,.top .crumb,.live{white-space:nowrap}
 @media(max-width:1500px){.kpi svg.spark{display:none}.top .search{width:200px}.top .search kbd{display:none}}
 @media(max-width:1340px){.top .search{display:none}}
+.simnote{margin-top:auto;padding:10px var(--s-4);font:500 10px var(--f-mono);letter-spacing:.1em;color:var(--tx-3);text-transform:uppercase}
+.live.bad{color:var(--crit);border-color:var(--crit)}.live.bad i{background:var(--crit);animation:none}
+.drawer{visibility:hidden}.drawer.open{visibility:visible}
+.main{overflow-x:hidden}
+.specimens button,.specimens a{pointer-events:none}
+.ro [data-ack]{display:none}
+[hidden]{display:none!important}
+.chip .ic{width:13px;height:13px}
+tr[data-id]:focus-visible,.mrow:focus-visible,[data-alert]:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+.kpi svg.spark{width:80px}
+@media(max-width:1500px){.t th,.t td{padding-left:10px;padding-right:10px}.hm{display:none}}
+.toast{pointer-events:none}
+.faults td:nth-child(2){white-space:normal}
+@media(max-width:1500px){.faults th:nth-child(3),.faults td:nth-child(3){display:none}}
