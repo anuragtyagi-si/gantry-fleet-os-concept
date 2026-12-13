@@ -196,8 +196,7 @@ table.t{width:100%;border-collapse:collapse}
 .banner .sp{flex:1}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;background:var(--bg-3);border:1px solid var(--line-3);border-radius:var(--r-3);padding:10px 14px;display:flex;gap:10px;align-items:center;box-shadow:var(--sh-2);transition:all var(--dur-2) var(--ease);z-index:50}
 .toast.show{transform:translate(-50%,0);opacity:1}
-.drawer{position:absolute;right:0;top:0;bottom:0;width:400px;background:var(--bg-1);border-left:1px solid var(--line-2);box-shadow:-20px 0 40px rgba(0,0,0,.45);z-index:10;display:flex;flex-direction:column;transform:translateX(100%);transition:transform var(--dur-2) var(--ease)}
-.drawer.open{transform:none}
+.drawer{position:absolute;right:0;top:0;bottom:0;width:400px;background:var(--bg-1);border-left:1px solid var(--line-2);box-shadow:-20px 0 40px rgba(0,0,0,.45);z-index:10;display:flex;flex-direction:column;}
 .drawer .hd{padding:var(--s-4);border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
 .drawer .bd{padding:var(--s-4);overflow:auto;display:flex;flex-direction:column;gap:var(--s-4)}
 .hero-eq{height:120px;border-radius:var(--r-3);background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(246,168,33,.05) 14px 28px),var(--bg-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--amber)}
@@ -212,10 +211,10 @@ table.t{width:100%;border-collapse:collapse}
 .seg button .ic{width:13px;height:13px}
 .top h1,.top .crumb,.live{white-space:nowrap}
 @media(max-width:1500px){.kpi svg.spark{display:none}.top .search{width:200px}.top .search kbd{display:none}}
-@media(max-width:1340px){.top .search{display:none}}
+@media(max-width:1340px){.top .search{width:150px}.top .crumb{display:none}}
 .simnote{margin-top:auto;padding:10px var(--s-4);font:500 10px var(--f-mono);letter-spacing:.1em;color:var(--tx-3);text-transform:uppercase}
 .live.bad{color:var(--crit);border-color:var(--crit)}.live.bad i{background:var(--crit);animation:none}
-.drawer{visibility:hidden}.drawer.open{visibility:visible}
+.drawer{display:none}.drawer.open{display:flex;animation:drawer-in var(--dur-2) var(--ease)}@keyframes drawer-in{from{transform:translateX(100%)}}
 .main{overflow-x:hidden}
 .specimens button,.specimens a{pointer-events:none}
 .ro [data-ack]{display:none}

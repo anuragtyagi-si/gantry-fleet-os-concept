@@ -288,7 +288,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){const d=$('#drawer');if(d&&d.classList.contains('open')){d.classList.remove('open');const r=$('tr.sel');r&&r.focus()}$('#tenant')&&$('#tenant').classList.remove('open')}
  if(e.key==='/'&&!/INPUT/.test(document.activeElement.tagName)&&$('#gsearch').offsetParent){e.preventDefault();$('#gsearch').focus()}
- if(e.key==='Enter'&&e.target.matches('[data-id],div[data-alert]')){e.preventDefault();e.target.click()}
+ if(e.key==='Enter'&&e.target.matches('[data-id],div[data-alert]')){e.preventDefault();e.target.click();if($('#drawer'))requestAnimationFrame(()=>requestAnimationFrame(()=>{const c=$('#dclose');c&&c.focus()}))}
  if(e.key==='Enter'&&e.target.id==='gsearch'){const q=e.target.value.trim().toLowerCase();if(!q)return;
   const a=fleet().find(x=>x.id.toLowerCase()===q)||fleet().find(x=>(x.id+' '+x.model).toLowerCase().includes(q));if(a){S.sel=a.id;S.focus=true;if(!filtered().some(x=>x.id===a.id)){S.filter='all';S.q=''}if(location.hash==='#/map')render();else location.hash='#/map';return}
   const w=work().flatMap(c=>c.items).find(i=>i[0].toLowerCase()===q);if(w){S.masset=w[1];S.mtype='All';if(location.hash==='#/maintenance')render();else location.hash='#/maintenance';return}

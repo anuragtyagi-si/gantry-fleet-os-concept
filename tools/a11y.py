@@ -57,5 +57,11 @@ async def main():
         await pg.keyboard.press('Escape');await pg.wait_for_timeout(300)
         print('Escape closes drawer',not await pg.evaluate("document.querySelector('#drawer').classList.contains('open')"))
         await pg.keyboard.press('/');print('/ focuses search',await pg.evaluate("document.activeElement.id"))
-        print('issues',len(SEEN)+len(set(bad)));await b.close()
+        await pg.set_viewport_size({'width':1280,'height':800});await pg.wait_for_timeout(300);ov=[]
+        for r in R:
+            await pg.evaluate(f"location.hash='#/{r}'");await pg.wait_for_timeout(300)
+            if await pg.evaluate("(()=>{const m=document.querySelector('.main'),t=document.querySelector('.top');return m.scrollWidth>m.clientWidth||t.scrollWidth>t.clientWidth||document.documentElement.scrollWidth>innerWidth})()"):ov.append(r)
+        await pg.evaluate("document.activeElement.blur()");await pg.keyboard.press('/')
+        print('1280 overflow',ov,'/ focuses search at 1280',await pg.evaluate("document.activeElement.id"))
+        print('issues',len(SEEN)+len(set(bad))+len(ov));await b.close()
 asyncio.run(main())
