@@ -1,0 +1,29 @@
+/* Gantry Fleet OS design tokens */
+:root{
+  /* surfaces */
+  --bg-0:#0a0c0d; --bg-1:#101314; --bg-2:#161a1c; --bg-3:#1d2225; --bg-4:#262c30;
+  --line:#23292d; --line-2:#323a3f; --line-3:#465058;
+  /* text */
+  --tx-1:#eef1f2; --tx-2:#aab3b9; --tx-3:#75808a; --tx-4:#515b63;
+  /* brand: safety amber */
+  --amber:#f6a821; --amber-hi:#ffc457; --amber-lo:#b97808; --amber-wash:rgba(246,168,33,.12); --on-amber:#150f02;
+  /* status */
+  --ok:#3fd68f; --ok-wash:rgba(63,214,143,.12);
+  --idle:#e8c45a; --idle-wash:rgba(232,196,90,.12);
+  --crit:#ff5d52; --crit-wash:rgba(255,93,82,.13);
+  --info:#62c6ff; --info-wash:rgba(98,198,255,.12);
+  --off:#7b858d; --off-wash:rgba(123,133,141,.14);
+  --violet:#a99bff; --violet-wash:rgba(169,155,255,.13);
+  /* type */
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --t-11:11px; --t-12:12px; --t-13:13px; --t-14:14px; --t-16:16px; --t-20:20px; --t-28:28px; --t-40:40px; --t-64:64px;
+  /* space (4pt) */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-8:32px; --s-10:40px; --s-12:48px;
+  /* radius, elevation, motion */
+  --r-1:4px; --r-2:6px; --r-3:10px; --r-4:14px;
+  --sh-1:0 1px 0 rgba(255,255,255,.03) inset,0 1px 2px rgba(0,0,0,.4);
+  --sh-2:0 12px 32px -8px rgba(0,0,0,.6),0 0 0 1px var(--line-2);
+  --ease:cubic-bezier(.2,.7,.2,1); --dur-1:120ms; --dur-2:220ms;
+}
