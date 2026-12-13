@@ -235,7 +235,7 @@ import {systemPage} from './system.js';
 
 const SCREENS={dashboard,map:mapScreen,telemetry,alerts,assets,operators,maintenance,ledger,system:systemPage};
 function render(){
- const route=(location.hash.replace('#/','')||'dashboard').split('?')[0];const r=SCREENS[route]?route:'dashboard';
+ const route=(location.hash.replace('#/','')||'dashboard').split('?')[0];const r=SCREENS[route]?route:'dashboard';if(r!=='map')S.q='';
  if(mapObj){mapObj.remove();mapObj=null;markers={}}clearInterval(tick);
  $('#app').innerHTML=shell(r);document.body.classList.toggle('ro',S.tenant.id==='bwj');const m=$('#main');m.classList.toggle('flush',r==='map');
  const loadAll=S.view==='loading'&&['dashboard','telemetry','ledger'].includes(r);
