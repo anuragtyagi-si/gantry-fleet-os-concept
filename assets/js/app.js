@@ -274,7 +274,7 @@ document.addEventListener('click',e=>{
  const ak=e.target.closest('[data-ack]');if(ak){const a=ALERTS.find(x=>x.id===ak.dataset.ack);if(a.ack)return toast(a.id+' is already acknowledged');a.ack=true;toast('Alert '+a.id+' acknowledged and written to the audit trail');return render()}
  const st=e.target.closest('[data-set]');if(st){const [k,v]=st.dataset.set.split('=');S[k]=v;return render()}
  const t=e.target.closest('[data-toast]');if(t)return toast(t.dataset.toast);
- const ar=e.target.closest('[data-alert]');if(ar){S.alert=ar.dataset.alert;S.cat='All';if(ar.tagName!=='A'||location.hash==='#/alerts')render();return}
+ const ar=e.target.closest('[data-alert]');if(ar){S.alert=ar.dataset.alert;if(ar.tagName==='A')S.cat='All';if(ar.tagName!=='A'||location.hash==='#/alerts')render();return}
  const v=e.target.closest('[data-v]');if(v){S.view=v.dataset.v;return render()}
  const f=e.target.closest('[data-f]');if(f){S.filter=f.dataset.f;if(f.dataset.f==='all')S.q='';const l=filtered();if(l.length&&!l.some(a=>a.id===S.sel))S.sel=l[0].id;return render()}
  const tg=e.target.closest('[data-toggle]');if(tg){const k=tg.dataset.toggle;S.lay[k]=!S.lay[k];tg.classList.toggle('on',S.lay[k]);tg.setAttribute('aria-pressed',S.lay[k]);applyLayers();return drawMarkers()}
