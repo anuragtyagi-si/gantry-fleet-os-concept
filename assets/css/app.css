@@ -140,7 +140,7 @@ table.t{width:100%;border-collapse:collapse}
 #map,.mapstage{position:relative;height:100%;background:#0c0c0c}
 #mapgl{position:absolute;inset:0}
 .mapui{position:absolute;z-index:3}
-.mapui.tl{left:14px;top:14px;display:flex;gap:8px;flex-wrap:wrap;max-width:60%}
+.mapui.tl{left:14px;top:14px;display:flex;gap:8px;flex-wrap:wrap;right:358px}
 .mapui.tr{right:14px;top:14px;width:330px}
 .mapui.bl{left:14px;bottom:14px;right:64px;white-space:nowrap}
 .glass{background:rgba(16,19,20,.88);backdrop-filter:blur(10px);border:1px solid var(--line-2);border-radius:var(--r-3);box-shadow:0 10px 30px rgba(0,0,0,.5)}
@@ -205,5 +205,11 @@ table.t{width:100%;border-collapse:collapse}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .grid>*{min-width:0}
-.mapui.tl .glass{flex-wrap:nowrap}
+.mapui.tl .glass{flex-wrap:wrap}
 .mapui.tl{height:auto;overflow:visible;background:none;border-radius:0}
+.pb .track{min-width:120px}.pb>div:nth-child(2){overflow:hidden;text-overflow:ellipsis;min-width:60px}
+.ro [data-toast]{display:none}
+.seg button .ic{width:13px;height:13px}
+.top h1,.top .crumb,.live{white-space:nowrap}
+@media(max-width:1500px){.kpi svg.spark{display:none}.top .search{width:200px}.top .search kbd{display:none}}
+@media(max-width:1340px){.top .search{display:none}}
