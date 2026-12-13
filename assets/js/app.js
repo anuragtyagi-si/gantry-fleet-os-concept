@@ -270,7 +270,7 @@ function render(){
 }
 document.addEventListener('click',e=>{
  const go=e.target.closest('[data-go]');if(go){S.sel=go.dataset.go;S.focus=true;if(go.getAttribute('href')==='#/map'){S.filter='all';S.q=''}if(go.getAttribute('href')===location.hash)render();return}
- const sv=e.target.closest('[data-svc]');if(sv){S.masset=sv.dataset.svc||null;if(sv.dataset.set)S.mtype='All';if(sv.tagName!=='A'||sv.getAttribute('href')===location.hash)render();return}
+ const sv=e.target.closest('[data-svc]');if(sv){S.masset=sv.dataset.svc||null;if(S.masset||sv.dataset.set)S.mtype='All';if(sv.tagName!=='A'||sv.getAttribute('href')===location.hash)render();return}
  const ak=e.target.closest('[data-ack]');if(ak){const a=ALERTS.find(x=>x.id===ak.dataset.ack);if(a.ack)return toast(a.id+' is already acknowledged');a.ack=true;toast('Alert '+a.id+' acknowledged and written to the audit trail');return render()}
  const st=e.target.closest('[data-set]');if(st){const [k,v]=st.dataset.set.split('=');S[k]=v;return render()}
  const t=e.target.closest('[data-toast]');if(t)return toast(t.dataset.toast);
