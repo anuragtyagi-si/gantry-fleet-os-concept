@@ -8,8 +8,8 @@ const sec=(n,t,s,b)=>`<section class="card" style="margin-bottom:16px"><header><
 const lab=t=>`<div class="mono dim" style="font-size:10.5px;letter-spacing:.1em;margin-bottom:8px">${t}</div>`;
 
 export function tokensBlock(){return `<div class="grid" style="grid-template-columns:repeat(10,1fr)">
- ${sw('--bg-0','#0A0C0D','Canvas')}${sw('--bg-1','#101314','Surface')}${sw('--bg-3','#1D2225','Raised')}${sw('--tx-1','#EEF1F2','Text')}${sw('--tx-3','#75808A','Muted')}
- ${sw('--amber','#F6A821','Safety amber')}${sw('--ok','#3FD68F','Working')}${sw('--idle','#E8C45A','Idle')}${sw('--crit','#FF5D52','Fault')}${sw('--info','#62C6FF','In transit')}</div>
+ ${sw('--bg-0','#0A0C0D','Canvas')}${sw('--bg-1','#101314','Surface')}${sw('--bg-3','#1D2225','Raised')}${sw('--tx-1','#EEF1F2','Text')}${sw('--tx-3','#909AA2','Muted')}
+ ${sw('--amber','#F6A821','Safety amber')}${sw('--ok','#3FD68F','Working')}${sw('--idle','#E8C45A','Idle')}${sw('--crit','#FF776D','Fault')}${sw('--info','#62C6FF','In transit')}</div>
  <div class="grid" style="grid-template-columns:1.2fr 1fr 1fr;margin-top:24px;align-items:end">
   <div>${lab('DISPLAY · BARLOW CONDENSED 600')}<div style="font:600 56px/1 var(--f-display);letter-spacing:.01em">68% utilised</div></div>
   <div>${lab('BODY · BARLOW 400 / 600')}<div style="font-size:16px">Crew starts 07:30. <b>Move EX-208</b> from Quarry Road Yard.</div></div>

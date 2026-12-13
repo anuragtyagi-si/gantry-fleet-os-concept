@@ -286,6 +286,7 @@ document.addEventListener('click',e=>{
  const row=e.target.closest('[data-id]');if(row){const id=row.dataset.id;if($('#drawer')){S.sel=id;const d=$('#drawer');d.outerHTML=drawer();$$('tr[data-id]').forEach(r=>r.classList.toggle('sel',r.dataset.id===id));requestAnimationFrame(()=>$('#drawer').classList.add('open'))}else{select(id);const a=byId(id);mapObj&&mapObj.flyTo({center:a.pos,zoom:14})}}
 });
 document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){const d=$('#drawer');if(d&&d.classList.contains('open')){d.classList.remove('open');const r=$('tr.sel');r&&r.focus()}$('#tenant')&&$('#tenant').classList.remove('open')}
  if(e.key==='/'&&!/INPUT/.test(document.activeElement.tagName)&&$('#gsearch').offsetParent){e.preventDefault();$('#gsearch').focus()}
  if(e.key==='Enter'&&e.target.matches('[data-id],div[data-alert]')){e.preventDefault();e.target.click()}
  if(e.key==='Enter'&&e.target.id==='gsearch'){const q=e.target.value.trim().toLowerCase();if(!q)return;

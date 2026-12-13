@@ -227,3 +227,4 @@ tr[data-id]:focus-visible,.mrow:focus-visible,[data-alert]:focus-visible{outline
 .toast{pointer-events:none}
 .faults td:nth-child(2){white-space:normal}
 @media(max-width:1500px){.faults th:nth-child(3),.faults td:nth-child(3){display:none}}
+.search:focus-within{outline:2px solid var(--amber);outline-offset:2px}

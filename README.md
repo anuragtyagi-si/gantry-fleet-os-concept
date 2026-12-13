@@ -37,3 +37,7 @@ CHROME=/path/to/chrome python3 tools/capture.py
 - `assets/js/data.js`: simulated data, deterministic
 - `assets/js/app.js`: screens and routing
 - `assets/js/system.js`: foundations, components and states, shared by the app and the board
+
+## Proposal
+
+[docs/PROPOSAL.md](docs/PROPOSAL.md) covers architecture and stack, data model, device integration, billing formulas, alerts and plan ranking, RBAC, audit, 2FA, API plan, scaling, roadmap, effort and risks. Board sections 07 to 11 summarise it.
